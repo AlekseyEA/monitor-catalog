@@ -55,6 +55,38 @@ function currentScreen() {
   return location.hash === '#compare' ? 'comparison' : 'catalog';
 }
 
+function connectAnalytics() {
+  if (location.origin !== 'https://alekseyea.github.io' || !location.pathname.startsWith('/monitor-catalog/')) return;
+
+  const measurementId = 'G-FE6M2H722Q';
+  window.dataLayer = window.dataLayer || [];
+  function gtag() {
+    window.dataLayer.push(arguments);
+  }
+
+  // Очередь принимает task_start, даже если скрипт Google ещё загружается.
+  gtag('js', new Date());
+  gtag('config', measurementId, testRun ? { debug_mode: true } : {});
+  window.addEventListener('monitor-event', ({ detail }) => {
+    const { event, model_ids, ...params } = detail;
+    for (const [key, value] of Object.entries(params)) {
+      if (value === null) delete params[key];
+      if (typeof value === 'boolean') params[key] = String(value);
+    }
+    if (model_ids?.length) {
+      // В GA4 предел значения параметра — 100 символов. Весь каталог занимает 107.
+      params.model_ids = model_ids.slice(0, 6).join(',');
+      if (model_ids.length > 6) params.model_ids_extra = model_ids.slice(6).join(',');
+    }
+    gtag('event', event, params);
+  });
+
+  const tag = document.createElement('script');
+  tag.async = true;
+  tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
+  document.head.append(tag);
+}
+
 function recordEvent(name, details = {}) {
   if ((!events.length && name !== 'task_start') || (chosen && name !== 'model_select')) return;
   const runId = events[0]?.run_id ?? Array.from(crypto.getRandomValues(new Uint32Array(4)),
@@ -253,6 +285,7 @@ byId('filter-panel').open = !narrowScreen.matches;
 narrowScreen.addEventListener('change', (event) => {
   byId('filter-panel').open = !event.matches;
 });
+connectAnalytics();
 restore();
 committedPrice = price.value;
 render();
