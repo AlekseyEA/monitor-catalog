@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Каталог мониторов</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="catalog.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <nav class="wrap" aria-label="Разделы каталога">
+      <a href="#catalog" id="catalog-link"><span class="monitor-icon" aria-hidden="true"></span>Каталог</a>
+      <a href="#compare" id="compare-link">Сравнение <span id="compared-count">0</span></a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <section id="receipt" class="receipt" aria-labelledby="receipt-title" tabindex="-1" hidden>
+      <div><h2 id="receipt-title">Выбор завершён</h2><p id="chosen-model"></p></div>
+      <button type="button" id="restart">Начать заново</button>
+    </section>
+    <section id="catalog-view" aria-labelledby="catalog-title">
+      <div class="page-heading">
+        <h1 id="catalog-title" tabindex="-1">Каталог мониторов</h1>
+        <span id="results-count" role="status"></span>
+      </div>
+      <div class="catalog-layout">
+        <aside aria-label="Фильтры каталога">
+          <details id="filter-panel" open>
+            <summary>Фильтры<span id="active-filters"></span></summary>
+            <form id="filters">
+              <label for="price">Цена до, ₽</label>
+              <input id="price" type="number" min="0" step="1" inputmode="numeric" placeholder="Без ограничения">
+              <label for="resolution">Разрешение</label>
+              <select id="resolution">
+                <option value="">Любое</option>
+                <option>1920 × 1080</option>
+                <option>2560 × 1440</option>
+              </select>
+              <label for="refresh">Частота экрана, от</label>
+              <select id="refresh">
+                <option value="">Любая</option>
+                <option value="120">120 Гц</option>
+                <option value="180">180 Гц</option>
+                <option value="200">200 Гц</option>
+                <option value="240">240 Гц</option>
+                <option value="260">260 Гц</option>
+              </select>
+              <label class="checkbox"><input type="checkbox" id="displayport"> Есть DisplayPort</label>
+              <button type="button" class="quiet" data-reset>Сбросить фильтры</button>
+            </form>
+            </details>
+        </aside>
+        <div id="products" class="product-list"></div>
+      </div>
+    </section>
+    <section id="compare-view" aria-labelledby="compare-title" hidden>
+      <div class="page-heading">
+        <h1 id="compare-title" tabindex="-1">Сравнение мониторов</h1>
+        <a href="#catalog" class="back-link">В каталог</a>
+      </div>
+      <div id="comparison"></div>
+    </section>
+    <p id="announcement" class="sr-only" role="status"></p>
+    <noscript>Для работы фильтров и сравнения включите JavaScript в браузере.</noscript>
+  </main>
+</body>
+</html>
