@@ -78,6 +78,7 @@ function connectAnalytics() {
       params.model_ids = model_ids.slice(0, 6).join(',');
       if (model_ids.length > 6) params.model_ids_extra = model_ids.slice(6).join(',');
     }
+    if (testRun) params.debug_mode = true;
     gtag('event', event, params);
   });
 
